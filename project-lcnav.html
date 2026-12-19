@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>项目详情 | LCNav 多机器人语言条件导航与交付</title>
+<meta name="description" content="LCNav 多机器人语言条件导航课程研究：语言地标、车队协调、交付保护及独立地图配对仿真。" />
+<link rel="stylesheet" href="./style.css" />
+<style>
+.lcnav-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}
+.lcnav-metric{border:1px solid #94a3b850;border-radius:12px;padding:16px}
+.lcnav-metric strong{font-size:1.5rem;display:block;color:inherit}
+.lcnav-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:0;list-style:none}
+.lcnav-flow li{border:1px solid #94a3b850;padding:14px;border-radius:10px}
+.lcnav-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.lcnav-table th,.lcnav-table td{text-align:left;padding:10px;border-bottom:1px solid #94a3b850}
+.lcnav-scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="nav"><div class="container nav-inner"><strong>赵澜博</strong><nav class="nav-links"><a href="./index.html">首页</a><a class="active" href="./projects.html">项目</a><a href="./resume.html">简历</a></nav></div></header>
+<main class="container section">
+<h1>LCNav：多机器人语言条件导航与交付</h1>
+<p class="small">2026.12 · 课程研究与仿真验证 · Embodied Navigation / Multi-Agent Coordination</p>
+<section class="card">
+<svg class="cover" role="img" aria-label="多机器人在室内网格地图中协作通行的示意图" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;aspect-ratio:2.13;display:block">
+<defs><pattern id="lcgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#cbd5e1" stroke-width="1"/></pattern></defs>
+<rect width="640" height="300" rx="12" fill="#f1f5f9"/><rect x="30" y="24" width="580" height="252" fill="url(#lcgrid)"/>
+<g fill="#334155" opacity=".86"><rect x="78" y="48" width="100" height="70" rx="4"/><rect x="78" y="168" width="100" height="84" rx="4"/><rect x="255" y="48" width="124" height="70" rx="4"/><rect x="255" y="168" width="124" height="84" rx="4"/><rect x="460" y="48" width="100" height="70" rx="4"/><rect x="460" y="168" width="100" height="84" rx="4"/></g>
+<path d="M54 143 H210 V132 H420 V144 H583" stroke="#0284c7" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="10 7"/>
+<g fill="#64748b"><circle cx="207" cy="79" r="10"/><circle cx="210" cy="213" r="10"/><circle cx="418" cy="204" r="10"/><circle cx="418" cy="68" r="10"/><circle cx="128" cy="142" r="10"/><circle cx="530" cy="142" r="10"/></g><circle cx="210" cy="143" r="12" fill="#0284c7" stroke="#fff" stroke-width="2"/><rect x="572" y="131" width="22" height="22" rx="4" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+<g fill="#0f172a" font-family="system-ui,sans-serif" font-size="12"><text x="28" y="18">LCNav · Multi-Robot Navigation</text><text x="30" y="290">概念示意 · 非实际仿真截图</text></g></svg>
+<h2>项目背景</h2>
+<p>语言条件导航不仅要理解目标地标，还要在拥堵、任务竞争和交接位冲突下完成正确送达。本项目基于 LCNav 的合成网格仿真，复现实验并探索多机器人协调策略，不涉及真实机器人部署。</p>
+<div class="lcnav-metrics"><div class="lcnav-metric"><strong>400</strong>每场机器人数量</div><div class="lcnav-metric"><strong>17/32 → 26/32</strong>综合方案正确送达数</div><div class="lcnav-metric"><strong>+5.36%</strong>固定时窗内后台任务完成数变化</div></div>
+<p class="small">以上对比来自 16 张未见合成地图、32 个配对场景，每场 100 步。并非官方 Habitat VLN-CE 基准成绩。</p>
+</section>
+<section class="card">
+<h2>技术路线</h2>
+<ol class="lcnav-flow"><li><strong>01 语言输入</strong><br/>地标目标与任务约束</li><li><strong>02 导航决策</strong><br/>冻结 LCNav 模型</li><li><strong>03 交通协调</strong><br/>循环换单、动态分流、临时通行</li><li><strong>04 安全执行</strong><br/>StandardPIBT 冲突规避</li><li><strong>05 交付判定</strong><br/>目标交接位连续稳定停留 3 步</li></ol>
+<p>保留原始学习策略，比较调度、引导和交付保护对系统表现的影响；将到站与最终交付分别记录，定位任务发生失败的阶段。</p>
+</section>
+<section class="card">
+<h2>实验设计与定量评估</h2>
+<p>使用复现评估、指令扰动、地标替换、策略消融和同场配对验证。最新完整独立地图实验中，共比较五种方案：</p>
+<div class="lcnav-scroll"><table class="lcnav-table"><thead><tr><th scope="col">方案</th><th scope="col">正确交付</th><th scope="col">后台任务完成数</th></tr></thead><tbody>
+<tr><td>原调度＋身份核对</td><td>17/32</td><td>5,954</td></tr>
+<tr><td>综合协调＋延后地标引导</td><td>23/32</td><td>6,239</td></tr>
+<tr><td>延后引导＋临时通行优先权</td><td>25/32</td><td>6,271</td></tr>
+<tr><td>提前引导</td><td>24/32</td><td>6,218</td></tr>
+<tr><td><strong>提前引导＋临时通行优先权</strong></td><td><strong>26/32</strong></td><td><strong>6,273</strong></td></tr>
+</tbody></table></div>
+<p>综合方案相对原调度的送达率点估计提高 28.13 个百分点，后台完成数提高 5.36%。但提前引导与优先权的组合相对共享控制组仅增加 3 单送达，后台完成数提高 0.55%，地图级重采样区间为 −1.01% 至 +2.27%，不能据此断言其单独提高吞吐。</p>
+<p class="small">所有方案在这批测试中未记录错送与碰撞；结论仅限所述仿真条件。</p>
+</section>
+<section class="card">
+<h2>关键工作与认识</h2>
+<ul><li>在固定地图与种子下开展语言依赖性干预和系统消融，区分真实语言贡献与路径先验。</li><li>探索循环换单、动态分流和主动脱困，兼顾指定任务送达率及后台车队吞吐。</li><li>比较交接位短时预约和局部停车保护，区分未到站、已到站未交付、错送等失败模式。</li><li>在未见地图上记录配对结果及地图级不确定性，并保留实验轨迹和可视化结果，支持复核。</li></ul>
+</section>
+<section class="card">
+<h2>边界与后续方向</h2>
+<p>本项目为语言条件、多机器人网格仿真研究；不是官方 VLN-CE benchmark，也没有进行真实相机视觉或真实机器人验证。进一步研究包括更复杂的语言与视觉输入、独立布局泛化、更大规模评估及真实移动机器人验证。</p>
+</section>
+<section class="card"><h2>技术栈</h2><span class="tag">Python</span> <span class="tag">PyTorch</span> <span class="tag">LCNav</span> <span class="tag">VLN</span> <span class="tag">Multi-Agent Coordination</span> <span class="tag">StandardPIBT</span> <span class="tag">Ablation Study</span></section>
+</main>
+<footer class="container footer"><a href="./projects.html">← 返回项目列表</a></footer>
+</body>
+</html>
