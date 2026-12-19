@@ -22,6 +22,12 @@
 <main class="container section">
 <h1>LCNav：多机器人语言条件导航与交付</h1>
 <p class="small">2026.12 · 课程研究与仿真验证 · Embodied Navigation / Multi-Agent Coordination</p>
+<section class="card" aria-label="交互回放入口" style="border-left:4px solid var(--brand);margin:12px 0 18px">
+  <h2 style="margin-bottom:6px">真实仿真 · 交互回放</h2>
+  <p>同步播放原调度与改进方案的真实轨迹，支持切换 2 个场景、拖动 0–100 步时间轴。</p>
+  <a class="btn primary" href="./lcnav-replay.html">▶ 立即打开交互回放</a>
+  <a class="btn" href="#simulation-results">查看实际画面</a>
+</section>
 <section class="card">
 <figure class="figure"><img src="./images/lcnav-simulation-292051.png" alt="场景292051，第10步原调度和综合方案实际轨迹记录" /><figcaption class="caption">实际仿真记录：场景 292051 的第 10 步，综合方案已交付，原调度仍在配送中。</figcaption></figure>
 <h2>项目背景</h2>
@@ -34,7 +40,7 @@
 <ol class="lcnav-flow"><li><strong>01 语言输入</strong><br/>地标目标与任务约束</li><li><strong>02 导航决策</strong><br/>冻结 LCNav 模型</li><li><strong>03 交通协调</strong><br/>循环换单、动态分流、临时通行</li><li><strong>04 安全执行</strong><br/>StandardPIBT 冲突规避</li><li><strong>05 交付判定</strong><br/>目标交接位连续稳定停留 3 步</li></ol>
 <p>保留原始学习策略，比较调度、引导和交付保护对系统表现的影响；将到站与最终交付分别记录，定位任务发生失败的阶段。</p>
 </section>
-<section class="card">
+<section class="card" id="simulation-results">
 <h2>实际仿真画面与轨迹回放</h2>
 <p>以下画面由核验过的 E2 实验记录中的地图障碍物、400 台机器人位置及任务状态直接还原，不是概念示意图，也不是生成的仿真截图。两个示例均来自独立新图，在同一场景种子与同一步数下比较。</p>
 <figure class="figure"><img src="./images/lcnav-simulation-302050.png" alt="场景302050，第24步实际轨迹原调度和综合方案对照" /><figcaption class="caption">场景 302050：综合方案第 24 步完成指定交付；原调度最终超时。该场后台完成数反而有所下降，示例不代表总体平均收益。</figcaption></figure>
