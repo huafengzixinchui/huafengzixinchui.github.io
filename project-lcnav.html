@@ -23,13 +23,7 @@
 <h1>LCNav：多机器人语言条件导航与交付</h1>
 <p class="small">2026.12 · 课程研究与仿真验证 · Embodied Navigation / Multi-Agent Coordination</p>
 <section class="card">
-<svg class="cover" role="img" aria-label="多机器人在室内网格地图中协作通行的示意图" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;aspect-ratio:2.13;display:block">
-<defs><pattern id="lcgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#cbd5e1" stroke-width="1"/></pattern></defs>
-<rect width="640" height="300" rx="12" fill="#f1f5f9"/><rect x="30" y="24" width="580" height="252" fill="url(#lcgrid)"/>
-<g fill="#334155" opacity=".86"><rect x="78" y="48" width="100" height="70" rx="4"/><rect x="78" y="168" width="100" height="84" rx="4"/><rect x="255" y="48" width="124" height="70" rx="4"/><rect x="255" y="168" width="124" height="84" rx="4"/><rect x="460" y="48" width="100" height="70" rx="4"/><rect x="460" y="168" width="100" height="84" rx="4"/></g>
-<path d="M54 143 H210 V132 H420 V144 H583" stroke="#0284c7" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="10 7"/>
-<g fill="#64748b"><circle cx="207" cy="79" r="10"/><circle cx="210" cy="213" r="10"/><circle cx="418" cy="204" r="10"/><circle cx="418" cy="68" r="10"/><circle cx="128" cy="142" r="10"/><circle cx="530" cy="142" r="10"/></g><circle cx="210" cy="143" r="12" fill="#0284c7" stroke="#fff" stroke-width="2"/><rect x="572" y="131" width="22" height="22" rx="4" fill="#16a34a" stroke="#fff" stroke-width="2"/>
-<g fill="#0f172a" font-family="system-ui,sans-serif" font-size="12"><text x="28" y="18">LCNav · Multi-Robot Navigation</text><text x="30" y="290">概念示意 · 非实际仿真截图</text></g></svg>
+<figure class="figure"><img src="./images/lcnav-simulation-292051.png" alt="场景292051，第10步原调度和综合方案实际轨迹记录" /><figcaption class="caption">实际仿真记录：场景 292051 的第 10 步，综合方案已交付，原调度仍在配送中。</figcaption></figure>
 <h2>项目背景</h2>
 <p>语言条件导航不仅要理解目标地标，还要在拥堵、任务竞争和交接位冲突下完成正确送达。本项目基于 LCNav 的合成网格仿真，复现实验并探索多机器人协调策略，不涉及真实机器人部署。</p>
 <div class="lcnav-metrics"><div class="lcnav-metric"><strong>400</strong>每场机器人数量</div><div class="lcnav-metric"><strong>17/32 → 26/32</strong>综合方案正确送达数</div><div class="lcnav-metric"><strong>+5.36%</strong>固定时窗内后台任务完成数变化</div></div>
@@ -39,6 +33,13 @@
 <h2>技术路线</h2>
 <ol class="lcnav-flow"><li><strong>01 语言输入</strong><br/>地标目标与任务约束</li><li><strong>02 导航决策</strong><br/>冻结 LCNav 模型</li><li><strong>03 交通协调</strong><br/>循环换单、动态分流、临时通行</li><li><strong>04 安全执行</strong><br/>StandardPIBT 冲突规避</li><li><strong>05 交付判定</strong><br/>目标交接位连续稳定停留 3 步</li></ol>
 <p>保留原始学习策略，比较调度、引导和交付保护对系统表现的影响；将到站与最终交付分别记录，定位任务发生失败的阶段。</p>
+</section>
+<section class="card">
+<h2>实际仿真画面与轨迹回放</h2>
+<p>以下画面由核验过的 E2 实验记录中的地图障碍物、400 台机器人位置及任务状态直接还原，不是概念示意图，也不是生成的仿真截图。两个示例均来自独立新图，在同一场景种子与同一步数下比较。</p>
+<figure class="figure"><img src="./images/lcnav-simulation-302050.png" alt="场景302050，第24步实际轨迹原调度和综合方案对照" /><figcaption class="caption">场景 302050：综合方案第 24 步完成指定交付；原调度最终超时。该场后台完成数反而有所下降，示例不代表总体平均收益。</figcaption></figure>
+<p style="margin-top:16px"><a class="btn primary" href="./lcnav-replay.html">打开真实仿真交互回放 →</a></p>
+<p class="small">可播放、逐步拖动 0–100 步时间轴，并切换新图 A/B 两场实例。全组结果见下方表格。</p>
 </section>
 <section class="card">
 <h2>实验设计与定量评估</h2>
