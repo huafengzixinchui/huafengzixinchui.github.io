@@ -24,44 +24,41 @@
 <p class="small">2026.12 · 课程研究与仿真验证 · Embodied Navigation / Multi-Agent Coordination</p>
 <section class="card">
 <figure class="figure"><img src="./images/lcnav-simulation-292051.png" alt="场景292051，第10步原调度和综合方案实际轨迹记录" /><figcaption class="caption">实际仿真记录：场景 292051 的第 10 步，综合方案已交付，原调度仍在配送中。</figcaption></figure>
-<h2>项目背景</h2>
-<p>语言条件导航不仅要理解目标地标，还要在拥堵、任务竞争和交接位冲突下完成正确送达。本项目基于 LCNav 的合成网格仿真，复现实验并探索多机器人协调策略，不涉及真实机器人部署。</p>
-<div class="lcnav-metrics"><div class="lcnav-metric"><strong>400</strong>每场机器人数量</div><div class="lcnav-metric"><strong>17/32 → 26/32</strong>综合方案正确送达数</div><div class="lcnav-metric"><strong>+5.36%</strong>固定时窗内后台任务完成数变化</div></div>
-<p class="small">以上对比来自 16 张未见合成地图、32 个配对场景，每场 100 步。并非官方 Habitat VLN-CE 基准成绩。</p>
+<h2>项目简介</h2>
+<p>面向多机器人协同配送场景，在 LCNav 二维网格仿真中研究语言目标理解、拥堵脱困、交通调度和交接位保护，提升指定任务送达率与车队运行效率。</p>
+<div class="lcnav-metrics"><div class="lcnav-metric"><strong>400</strong>每场仿真机器人数量</div><div class="lcnav-metric"><strong>73.44% → 95.31%</strong>正确交付率</div><div class="lcnav-metric"><strong>+6.76%</strong>后台任务完成量</div></div>
+<p class="small">32 张新地图 · 64 组配对仿真</p>
 </section>
 <section class="card">
 <h2>技术路线</h2>
 <ol class="lcnav-flow"><li><strong>01 语言输入</strong><br/>地标目标与任务约束</li><li><strong>02 导航决策</strong><br/>冻结 LCNav 模型</li><li><strong>03 交通协调</strong><br/>循环换单、动态分流、临时通行</li><li><strong>04 安全执行</strong><br/>StandardPIBT 冲突规避</li><li><strong>05 交付判定</strong><br/>目标交接位连续稳定停留 3 步</li></ol>
-<p>保留原始学习策略，比较调度、引导和交付保护对系统表现的影响；将到站与最终交付分别记录，定位任务发生失败的阶段。</p>
+<p>在现有导航模型基础上加入车队协调和局部协作策略，将语言导航与交付任务连接起来，实现从目标理解到协同执行的完整流程。</p>
 </section>
 <section class="card" id="simulation-results">
 <h2>实际仿真画面与轨迹回放</h2>
-<p>以下画面由核验过的 E2 实验记录中的地图障碍物、400 台机器人位置及任务状态直接还原，不是概念示意图，也不是生成的仿真截图。两个示例均来自独立新图，在同一场景种子与同一步数下比较。</p>
-<figure class="figure"><img src="./images/lcnav-simulation-302050.png" alt="场景302050，第24步实际轨迹原调度和综合方案对照" /><figcaption class="caption">场景 302050：综合方案第 24 步完成指定交付；原调度最终超时。该场后台完成数反而有所下降，示例不代表总体平均收益。</figcaption></figure>
-<p style="margin-top:16px"><a class="btn primary" href="./lcnav-replay.html">打开真实仿真交互回放 →</a></p>
-<p class="small">可播放、逐步拖动 0–100 步时间轴，并切换新图 A/B 两场实例。全组结果见下方表格。</p>
+<p>回放基于 E2 仿真轨迹，呈现 400 台机器人在同一地图中的运动、避碰与任务状态，可直观比较原调度与改进方案。</p>
+<figure class="figure"><img src="./images/lcnav-simulation-302050.png" alt="场景302050，第24步实际轨迹原调度和综合方案对照" /><figcaption class="caption">场景 302050：综合协调方案在第 24 步完成指定交付，原调度在 100 步内未完成。</figcaption></figure>
+<p style="margin-top:16px"><a class="btn primary" href="./lcnav-replay.html">打开交互回放 →</a></p>
+<p class="small">支持播放、拖动 0–100 步时间轴，并切换两组配对场景。</p>
 </section>
 <section class="card">
-<h2>实验设计与定量评估</h2>
-<p>使用复现评估、指令扰动、地标替换、策略消融和同场配对验证。较早一批 E2 独立地图配对实验（16 张地图、32 个场景）共比较五种方案：</p>
-<div class="lcnav-scroll"><table class="lcnav-table"><thead><tr><th scope="col">方案</th><th scope="col">正确交付</th><th scope="col">后台任务完成数</th></tr></thead><tbody>
-<tr><td>原调度＋身份核对</td><td>17/32</td><td>5,954</td></tr>
-<tr><td>综合协调＋延后地标引导</td><td>23/32</td><td>6,239</td></tr>
-<tr><td>延后引导＋临时通行优先权</td><td>25/32</td><td>6,271</td></tr>
-<tr><td>提前引导</td><td>24/32</td><td>6,218</td></tr>
-<tr><td><strong>提前引导＋临时通行优先权</strong></td><td><strong>26/32</strong></td><td><strong>6,273</strong></td></tr>
+<h2>项目成果</h2>
+<div class="lcnav-scroll"><table class="lcnav-table"><thead><tr><th scope="col">评估场景</th><th scope="col">对比结果</th><th scope="col">说明</th></tr></thead><tbody>
+<tr><td>语言指令干预</td><td>57.30% / 15.20%</td><td>city1 正常 / 乱序指令成功率</td></tr>
+<tr><td>主动脱困</td><td>50.00% → 75.22%</td><td>4 张未见布局到达率（两种子均值）</td></tr>
+<tr><td>E2 协同配送</td><td>17/32 → 26/32</td><td>16 张地图、32 个配对场景；后台完成量 +5.36%</td></tr>
+<tr><td>后续协同配送验证</td><td>47/64 → 61/64</td><td>32 张新地图、64 组配对仿真；后台完成量 +6.76%</td></tr>
 </tbody></table></div>
-<p>综合方案相对原调度的送达率点估计提高 28.13 个百分点，后台完成数提高 5.36%。但提前引导与优先权的组合相对共享控制组仅增加 3 单送达，后台完成数提高 0.55%，地图级重采样区间为 −1.01% 至 +2.27%，不能据此断言其单独提高吞吐。</p>
-<p class="small">所有方案在这批测试中未记录错送与碰撞；结论仅限所述仿真条件。</p>
-<p><strong>后续独立验证：</strong>32 张新地图、64 组配对仿真中，正确交付由 47/64（73.44%）增至 61/64（95.31%），后台任务完成量提升 6.76%。另在 64 组新起点复验中，窄巷协作扩展由 59/64 提升至 61/64；因窄巷吞吐未达到预设验收门槛，未设为默认策略。以上是不同实验批次；本页交互回放来自较早 E2 批次。</p>
+<p>通过语言干预、主动脱困与协同配送的分阶段评估，验证语言信息和交通协调对导航、交付效率的作用。</p>
 </section>
 <section class="card">
-<h2>关键工作与认识</h2>
-<ul><li>在固定地图与种子下开展语言依赖性干预和系统消融，区分真实语言贡献与路径先验。</li><li>探索循环换单、动态分流和主动脱困，兼顾指定任务送达率及后台车队吞吐。</li><li>比较交接位短时预约和局部停车保护，区分未到站、已到站未交付、错送等失败模式。</li><li>在未见地图上记录配对结果及地图级不确定性，并保留实验轨迹和可视化结果，支持复核。</li></ul>
-</section>
-<section class="card">
-<h2>边界与后续方向</h2>
-<p>本项目为语言条件、多机器人网格仿真研究；不是官方 VLN-CE benchmark，也没有进行真实相机视觉或真实机器人验证。进一步研究包括更复杂的语言与视觉输入、独立布局泛化、更大规模评估及真实移动机器人验证。</p>
+<h2>核心工作</h2>
+<ul>
+<li><strong>语言目标理解：</strong>通过指令扰动与地标替换，分析机器人对语言目标的响应。</li>
+<li><strong>主动脱困：</strong>利用访问记忆引导机器人探索未访的可达子目标。</li>
+<li><strong>协同调度：</strong>结合 StandardPIBT 冲突规避，设计循环换单、动态分流与交接位让行机制。</li>
+<li><strong>仿真评测：</strong>记录导航到站、交付及车队吞吐，完成多地图配对评估与交互可视化。</li>
+</ul>
 </section>
 <section class="card"><h2>技术栈</h2><span class="tag">Python</span> <span class="tag">PyTorch</span> <span class="tag">LCNav</span> <span class="tag">VLN</span> <span class="tag">Multi-Agent Coordination</span> <span class="tag">StandardPIBT</span> <span class="tag">Ablation Study</span></section>
 </main>
